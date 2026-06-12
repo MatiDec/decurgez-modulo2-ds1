@@ -1,0 +1,58 @@
+@startuml diagrama
+
+class Participante {
+    nombre
+    apellido
+    edad
+    dni
+    medioContactoPreferido
+    categoria
+    fechaRegistro
+    institucion//ahk, tecnologia, otro
+    referencias
+    cantReferidos
+    cantMateriasRegularizadas
+    cantMateriasAprobadas
+    
+    actualizarCategoria()
+}
+
+class CalculadorProbabilidad {
+    calcularProbabilidad(participante)
+}
+
+class Referencia {
+    dniReferido
+    mailReferido
+    aceptado
+    fechaAceptado
+    tipoReferido//AHK, tecno, otro
+    
+    constructor(referente)
+
+    aceptarSolicitud(referente)
+}
+
+class Contacto {
+    medio
+    detalle
+}
+
+class Categoria {
+    tipo
+    minimoReferidos
+    costoAdhesion
+    multiplicadorChances
+}
+
+class APIRest {
+    verificarParticipante(dni)//aleatorio de institucion ahk, tecno, otro
+}
+
+APIRest --> Participante
+Participante --> Categoria
+Participante --> Contacto
+Participante --> "*"Referencia
+Participante --> CalculadorProbabilidad
+
+@enduml

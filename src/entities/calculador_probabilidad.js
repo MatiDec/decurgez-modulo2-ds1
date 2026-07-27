@@ -1,17 +1,22 @@
 export class CalculadorProbabilidad {
     calcularProbabilidad(participante, participantes) {
+        const detalleParticipante = participante.calcularDetalleChances();
+        const chancesParticipante = detalleParticipante.total;
 
-        const MULT_MATERIAS_APROBADAS = 0.5;
-        const MULT_MATERIAS_REGULARIZADAS = 0.5;
-        let chancesMateriasAprobadas = participante.calcularMateriasAprobadas.forEach(c => c.nota * MULT_MATERIAS_APROBADAS);
-        let chancesMateriasRegularizadas = participante.calcularMateriasRegularizadas().length() + (participante.calcularMateriasRegularizadas().length() * MULT_MATERIAS_REGULARIZADAS);
+        let totalChances = 0;
 
-        let cantChances = chancesCategoria * (chancesMateriasAprobadas + chancesMateriasRegularizadas + chancesReferidos);
+        for (let i = 0; i < participantes.length; i = i + 1) {
+            const p = participantes[i];
+            if (p.categoriaActual) {
+                const detalle = p.calcularDetalleChances();
+                totalChances = totalChances + detalle.total;
+            }
+        }
 
-        return cantChances / chances * participantes.length();
+        if (totalChances === 0) {
+            return 0;
+        }
+
+        return (chancesParticipante / totalChances) * participantes.length;
     }
 }
-
-/*Probabilidad de ganar el sorteo de un participante = 
-cantidad de chances del participante / (todas las chances otorgadas)
- * total de participantes*/

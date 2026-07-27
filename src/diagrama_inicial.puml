@@ -5,20 +5,31 @@ class Participante {
     apellido
     edad
     dni
+    mail
     medioContactoPreferido
-    categoria
+    categoriaActual
+    categoriaAnterior
     fechaRegistro
-    institucion//ahk, tecnologia, otro
+    institucion
     referencias
     cantReferidos
-    cantMateriasRegularizadas
-    cantMateriasAprobadas
-    
-    actualizarCategoria()
+    materias
+    listaParticipantes
+
+    calcularMateriasRegularizadas()
+    calcularMateriasAprobadas()
+    contarMateriasAprobadas()
+    contarMateriasCursadas()
+    actualizarCategoriaActual(categorias)
+    esAlumnoAHK()
+    calcularDetalleChances()
+    consultarProbabilidad(participantes)
+    agregarMedioContacto(medio, detalle)
+    referir(dni, mail)
 }
 
 class CalculadorProbabilidad {
-    calcularProbabilidad(participante)
+    calcularProbabilidad(participante, participantes)
 }
 
 class Referencia {
@@ -26,11 +37,10 @@ class Referencia {
     mailReferido
     aceptado
     fechaAceptado
-    tipoReferido//AHK, tecno, otro
-    
-    constructor(referente)
+    tipoReferido
+    referente
 
-    aceptarSolicitud(referente)
+    aceptarSolicitud()
 }
 
 class Contacto {
@@ -42,17 +52,53 @@ class Categoria {
     tipo
     minimoReferidos
     costoAdhesion
-    multiplicadorChances
+    multiplicadorChance
+}
+
+class Materia {
+    nombreMateria
+    regularizada
+    aprobada
+    nota
+}
+
+class Institucion {
+    nombre
+    tipo
+}
+
+class Notificacion {
+    enviarNotificacion(participante, referencia)
 }
 
 class APIRest {
-    verificarParticipante(dni)//aleatorio de institucion ahk, tecno, otro
+    verificarParticipante(dni)
 }
 
-APIRest --> Participante
+class Sorteo {
+    participantes
+
+    agregarParticipante(participante)
+    obtenerCantidadParticipantes()
+    contarAscensosCategoria()
+    obtenerIndiceCategoria(tipo, orden)
+    contarParticipantesPorCategoria()
+    obtenerParticipanteMayorChances()
+    contarReferidosAceptadosPorPeriodo(fechaInicio, fechaFin)
+    contarParticipantesPorInstitucion()
+    calcularPromedioChancesPorCategoria(categoriaTipo)
+    obtenerEvolucionDiariaInscriptos()
+}
+
+APIRest --> Institucion
 Participante --> Categoria
-Participante --> Contacto
-Participante --> "*"Referencia
-Participante --> CalculadorProbabilidad
+Participante --> "*" Contacto
+Participante --> "*" Referencia
+Participante --> "*" Materia
+Participante --> Institucion
+Participante --> CalculadorProbabilidad : consulta
+Referencia --> Notificacion
+Referencia --> Participante : instanciaParticipante
+Sorteo --> "*" Participante : contiene
 
 @enduml

@@ -1,4 +1,4 @@
-import { Participante } from './participante.js';
+import { Notificacion } from './notificacion.js';
 
 export class Referencia {
     dniReferido;
@@ -7,14 +7,20 @@ export class Referencia {
     fechaAceptado;
     tipoReferido;
     referente;
-    instanciaParticipante;
 
     constructor(referente) {
         this.referente = referente;
     }
 
     aceptarSolicitud() {
-        this.instanciaParticipante = new Participante();
-        return this.instanciaParticipante;
+        this.aceptado = true;
+        this.fechaAceptado = new Date();
+
+        if (this.referente) {
+            const notificador = new Notificacion();
+            notificador.enviarNotificacion(this.referente, this);
+        }
+
+        return this;
     }
 }
